@@ -1,0 +1,250 @@
+
+It's time to move forward with the plugin review "crashguru"!
+
+Your plugin is not yet ready to be approved, you are receiving this email because the volunteers have manually checked it and have found some issues in the code / functionality of your plugin.
+
+Please check this email thoroughly, address any issues listed, test your changes, and upload a corrected version of your code if all is well.
+
+List of issues found
+
+
+## Warning about potential trademark misuse and avoidance of redundancy.
+
+Your plugin uses the term WP in the plugin name "Smarter WP & WC Search"
+
+As this is the WordPress.org plugin directory, we discourage the use of names that mention WP.
+
+You don't need to use it to indicate that it's for WordPress, as long as the plugin is in the directory it's already for WordPress, and descriptive names can be more clear about what the plugin does.
+
+Please, even if you see other people breaking the guidelines (and trademark law), do not do so yourself. Repeat violations will result in being banned from hosting code on WordPress.org.
+
+
+## You haven't added yourself to the "Contributors" list for this plugin.
+
+In your readme file, the "Contributors" parameter is a case-sensitive, comma-separated list of all WordPress.org usernames that have contributed to the code.
+
+Your username is not in this list, you need to add yourself if you want to appear listed as a contributor to this plugin.
+
+If you don't want to appear that's fine, this is not mandatory, we're informing you just in case.
+
+Analysis result:
+
+# WARNING: None of the listed contributors "reinhardstompe" is the WordPress.org username of the owner of the plugin "crashguru".
+
+## Requires Plugins: found possible dependencies.
+
+The "Requires Plugins" header is a comma-separated list of WordPress.org-formatted slugs for its dependencies.
+
+Does your plugin extend another plugin available in the WordPress.org directory? If so, you can use the "Requires Plugins" header to have WordPress check if that plugin is installed and activated before your plugin is activated.
+
+You can check out the documentation at: https://make.wordpress.org/core/2024/03/05/introducing-plugin-dependencies-in-wordpress-6-5/
+
+We have found that your plugin probably extends another plugin, so using this header may be useful for you, please check it out.
+
+Analysis result:
+
+By checking your plugin slug "smarter-wp-wc-search" we found coincidences with "woocommerce"
+You can easily solve this by adding or updating the "Requires Plugins" header at "smarter-wp-wc-search.php", like so:
+Requires Plugins: woocommerce
+
+## Use wp_enqueue commands
+
+Your plugin is not correctly including JS and/or CSS. You should be using the built in functions for this:
+
+When including JavaScript code you can use:
+
+    wp_register_script() and wp_enqueue_script() to add JavaScript code from a file.
+    wp_add_inline_script() to add inline JavaScript code to previous declared scripts.
+
+
+When including CSS you can use:
+
+    wp_register_style() and wp_enqueue_style() to add CSS from a file.
+    wp_add_inline_style() to add inline CSS to previously declared CSS.
+
+
+Note that as of WordPress 6.3, you can easily pass attributes like defer or async: https://make.wordpress.org/core/2023/07/14/registering-scripts-with-async-and-defer-attributes-in-wordpress-6-3/
+
+Also, as of WordPress 5.7, you can pass other attributes by using this functions and filters: https://make.wordpress.org/core/2021/02/23/introducing-script-attributes-related-functions-in-wordpress-5-7/
+
+If you're trying to enqueue on the admin pages you'll want to use the admin enqueues.
+
+    https://developer.wordpress.org/reference/hooks/admin_enqueue_scripts/
+    https://developer.wordpress.org/reference/hooks/admin_print_scripts/
+    https://developer.wordpress.org/reference/hooks/admin_print_styles/
+
+
+Example(s) from your plugin:
+
+public/class-smarter-wp-wc-search-public.php:168 <script>
+public/class-smarter-wp-wc-search-public.php:52 echo '<style>
+admin/class-smarter-wp-wc-search-admin.php:588 <script>
+
+
+
+
+## Undocumented use of a 3rd Party / external service
+
+Plugins are permitted to require the use of third party/external services as long as they are clearly documented.
+
+When your plugin reach out to external services, you must disclose it. This is true even if you are the one providing that service.
+
+You are required to document it in a clear and plain language, so users are aware of: what data is sent, why, where and under which conditions.
+
+To do this, you must update your readme file to clearly explain that your plugin relies on third party/external services, and include at least the following information for each third party/external service that this plugin uses:
+
+    What the service is and what it is used for.
+    What data is sent and when.
+    Provide links to the service's terms of service and privacy policy.
+
+Remember, this is for your own legal protection. Use of services must be upfront and well documented. This allows users to ensure that any legal issues with data transmissions are covered.
+
+Example:
+
+== External services ==
+
+This plugin connects to an API to obtain weather information, it's needed to show the weather information and forecasts in the included widget.
+
+It sends the user's location every time the widget is loaded (If the location isn't available and/or the user hasn't given their consent, it displays a configurable default location).
+This service is provided by "PRT Weather INC": terms of use, privacy policy.
+
+
+
+Example(s) from your plugin:
+
+# Domain(s) mentioned in the readme file. Links to service terms and/or privacy policy not found.
+public/class-smarter-wp-wc-search-public.php:363 wp_remote_post('https://api.groq.com/openai/v1/chat/completions', ['headers' => ['Authorization' => 'Bearer ' . $api_key, 'Content-Type' => 'application/json'], 'body' => wp_json_encode(['model' => $model, 'messages' => [['role' => 'system', 'content' => $final_prompt], ['role' => 'user', 'content' => sanitize_text_field(wp_strip_all_tags($query))]], 'temperature' => $temperature, 'max_tokens' => 500]), 'timeout' => 20, 'sslverify' => true]);
+
+
+
+
+## Sanitization for register_setting()
+
+Fields registered through register_setting() should be sanitized properly.
+
+Fortunately, in this case, it is very easy to indicate which function should be used to sanitize the input. 🧼
+
+The third argument of this function accepts an array() in which you can add your sanitizing function in the sanitize_callback key.
+
+Just like this:
+
+register_setting(
+    'smarwpam_group',
+    'smarwpam_option_name',
+    array(
+        'type'              => 'string',
+        'sanitize_callback' => 'sanitize_text_field',
+    )
+);
+
+
+Make sure you use a proper sanitization function (WordPress has plenty of them!) and add other options as needed.
+
+Please, check out the register_setting() documentation for more information and code examples.
+
+Example(s) from your plugin:
+
+admin/class-smarter-wp-wc-search-admin.php:88 register_setting('smarter_wp_wc_search', $s, $this->sanitize_map($s));
+
+
+
+
+## Nonces and User Permissions Needed for Security
+
+Please add a nonce check to your input calls ($_POST, $_GET, $REQUEST) to prevent unauthorized access.
+
+If you use wp_ajax_ to trigger submission checks, remember they also need a nonce check.
+
+👮 Checking permissions: Keep in mind, a nonce check alone is not bulletproof security. Do not rely on nonces for authorization purposes. When needed, use it together with current_user_can() in order to prevent users without the right permissions from accessing things they shouldn't.
+
+Also make sure that the nonce logic is correct by making sure it cannot be bypassed. Checking the nonce with current_user_can() is great, but mixing it with other checks can make the condition more complex and, without realising it, bypassable, remember that anything can be sent through an input, don't trust any input.
+
+Keep performance in mind. Don't check for post submission outside of functions. Doing so means that the check will run on every single load of the plugin, which means that every single person who views any page on a site using your plugin will be checking for a submission. This will make your code slow and unwieldy for users on any high traffic site, leading to instability and eventually crashes.
+
+The following links may assist you in development:
+
+    https://developer.wordpress.org/plugins/security/nonces/
+    https://developer.wordpress.org/plugins/javascript/ajax/#nonce
+    https://developer.wordpress.org/plugins/settings/settings-api/
+
+
+From your plugin:
+
+templates/search-results-template.php:1 No nonce check was found validating the origin of inputs in the lines 1-38
+# ↳ Line 31: ? sanitize_text_field( wp_unslash( $_GET['product_s'] ) ) 
+# ↳ Line 46: 'terms'    => sanitize_text_field( wp_unslash( $_GET['product_cat'] ) ),
+# ↳ Line 51: $min_price = isset($_GET['min_price']) ? floatval( wp_unslash($_GET['min_price']) ) : 0;
+# ↳ Line 52: $max_price = isset($_GET['max_price']) ? floatval( wp_unslash($_GET['max_price']) ) : PHP_INT_MAX;
+templates/page-search-results.php:1 No nonce check was found validating the origin of inputs in the lines 1-32
+# ↳ Line 31: $raw_s = filter_input( INPUT_GET, 's', FILTER_UNSAFE_RAW );
+
+
+
+
+## Generic function/class/define/namespace/option names
+
+All plugins must have unique function names, namespaces, defines, class and option names. This prevents your plugin from conflicting with other plugins or themes. We need you to update your plugin to use more unique and distinct names.
+
+A good way to do this is with a prefix. For example, if your plugin is called "Smarter WP & WC Search" then you could use names like these:
+
+    function smarwpam_save_post(){ ... }
+    class SMARWPAM_Admin { ... }
+    update_option( 'smarwpam_options', $options );
+    register_setting( 'smarwpam_settings', 'smarwpam_user_id', ... );
+    define( 'SMARWPAM_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
+    global $smarwpam_options;
+    add_action('wp_ajax_smarwpam_save_data', ... );
+    namespace crashguru\smarterwpwcsearch;
+
+
+Disclaimer: These are just examples that may have been self-generated from your plugin name, we trust you can find better options. If you have a good alternative, please use it instead, this is just an example.
+
+The prefix should be at least four (4) characters long (don't try to use two- or three-letter prefixes anymore). We host almost 100,000 plugins on WordPress.org alone. There are tens of thousands more outside our servers. Believe us, you're likely to encounter conflicts.
+
+You also need to avoid the use of __ (double underscores), wp_ , or _ (single underscore) as a prefix. Those are reserved for WordPress itself. You can use them inside your classes, but not as stand-alone function.
+
+Please remember, if you're using _n() or __() for translation, that's fine. We're only talking about functions you've created for your plugin, not the core functions from WordPress. In fact, those core features are why you need to not use those prefixes in your own plugin! You don't want to break WordPress for your users.
+
+Related to this, using if (!function_exists('NAME')) { around all your functions and classes sounds like a great idea until you realize the fatal flaw. If something else has a function with the same name and their code loads first, your plugin will break. Using if-exists should be reserved for shared libraries only.
+
+Remember: Good prefix names are unique and distinct to your plugin. This will help you and the next person in debugging, as well as prevent conflicts.
+
+Analysis result:
+
+# This plugin is using the prefix "smarter_wp_wc" for 16 element(s).
+# This plugin is using the prefix "smarterwpwcsearchajax" for 1 element(s).
+
+# Using the common word "generate" as a prefix.
+admin/class-smarter-wp-wc-search-admin.php:24 add_action('wp_ajax_generate_ai_prompt', [$this, 'handle_generate_ai_prompt']);
+# Using the common word "ai" as a prefix.
+public/class-smarter-wp-wc-search-public.php:12 add_shortcode('ai_search', [$this, 'render_form']);
+public/class-smarter-wp-wc-search-public.php:403 set_transient('ai_search_debug_' . md5($query), ['query' => $query, 'ai_response' => $ai_content, 'timestamp' => time()], 300);
+
+
+Don't try to use two (2) or three (3) letter prefixes anymore. We host nearly 100-thousand plugins on WordPress.org alone. There are tens of thousands more outside our servers. Believe us, you’re going to run into conflicts.
+
+👉 Continue with the review process.
+
+Read this email thoroughly.
+
+Please, take the time to fully understand the issues we've raised. Review the examples provided, read the relevant documentation, and research as needed. Our goal is for you to gain a clear understanding of the problems so you can address them effectively and avoid similar issues when maintaining your plugin in the future.
+Note that there may be false positives - we are humans and make mistakes, we apologize if there is anything we have gotten wrong. If you have doubts you can ask us for clarification, when asking us please be clear, concise, direct and include an example.
+
+📋 Complete your checklist.
+
+✔️ I fixed all the issues in my plugin based on the feedback I received and my own review, as I know that the Plugins Team may not share all cases of the same issue. I am familiar with tools such as Plugin Check, PHPCS + WPCS, and similar utilities to help me identify problems in my code.
+✔️ I tested my updated plugin on a clean WordPress installation with WP_DEBUG set to true.
+
+    ⚠️ Do not skip this step. Testing is essential to make sure your fixes actually work and that you haven’t introduced new issues.
+
+
+✔️ I know that this review will be rejected if I overlook the issues or fail to test my code.
+✔️ I went to "Add your plugin" and uploaded the updated version. I can continue updating the code there throughout the review process — the team will always check the latest version.
+✔️ I replied to this email. I was concise and shared any clarifications or important context that the team needed to know.
+I didn't list all the changes, as the team will review the entire plugin again and that is not necessary at all.
+
+ℹ️ To make this process as quick as possible and to avoid burden on the volunteers devoting their time to review this plugin's code, we ask you to thoroughly check all shared issues and fix them before sending the code back to us. I know we already asked you to do so, and it is because we are really trying to make it very clear.
+
+While we try to make our reviews as exhaustive as possible we, like you, are humans and may have missed things. We appreciate your patience and understanding.
+
+Review ID: R smarter-wp-wc-search/crashguru/10Sep25/T2 16Oct25/3.6

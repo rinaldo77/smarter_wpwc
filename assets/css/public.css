@@ -1,0 +1,54 @@
+.ai-results {
+    margin: 2em 0;
+}
+
+.woocommerce-products-header {
+    margin-bottom: 1.5em;
+}
+
+.ai-search-container {
+    max-width: 1600px;
+    margin: 2em auto;
+    padding: 20px;
+}
+
+.woocommerce-loop-product__wrapper {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 20px;
+    margin: 20px 0;
+}
+
+.woocommerce-loop-product {
+    border: 1px solid #ddd;
+    padding: 15px;
+    border-radius: 4px;
+}
+
+.woocommerce-loop-product a {
+    text-decoration: none;
+    color: #333;
+}
+
+.woocommerce-loop-product .price {
+    color: #2ecc71;
+    font-weight: 600;
+    display: block;
+    margin: 10px 0;
+}
+
+.woocommerce-error {
+    background: #f8d7da;
+    color: #721c24;
+    padding: 10px;
+    border-radius: 4px;
+    margin: 20px 0;
+}
+
+.woocommerce-info {
+    background: #d4edda;
+    color: #155724;
+    padding: 10px;
+    border-radius: 4px;
+    margin: 20px 0;
+}

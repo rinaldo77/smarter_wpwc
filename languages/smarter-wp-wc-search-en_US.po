@@ -1,0 +1,239 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Smarter WP & WC Search\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2025-09-29 10:29+0000\n"
+"PO-Revision-Date: 2025-09-29 10:34+0000\n"
+"Last-Translator: admin\n"
+"Language-Team: English (United States)\n"
+"Language: en-US\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: Loco https://localise.biz/\n"
+"X-Loco-Version: 2.8.0; wp-6.8.2; php-8.1.32\n"
+"X-Domain: smarter-wp-wc-search"
+
+#: admin/class-smarter-wp-wc-search-admin.php:196
+msgid "(no post categories defined)"
+msgstr ""
+
+#: admin/class-smarter-wp-wc-search-admin.php:195
+msgid "(no product categories defined)"
+msgstr ""
+
+#: public/class-smarter-wp-wc-search-public.php:132
+msgid "AI Search requires WooCommerce"
+msgstr ""
+
+#: admin/class-smarter-wp-wc-search-admin.php:286
+msgid "AI-optimized prompt generated successfully!"
+msgstr ""
+
+#. Description of the plugin
+msgid ""
+"AI-powered smarter search for WordPress and WooCommerce. Converts user "
+"queries into structured JSON to improve product and content searches."
+msgstr ""
+
+#: admin/class-smarter-wp-wc-search-admin.php:47
+msgid "API Configuration"
+msgstr ""
+
+#: admin/class-smarter-wp-wc-search-admin.php:85
+msgid ""
+"Choose the AI model for processing search queries. Llama 3.1 8B Instant is "
+"recommended for speed and accuracy."
+msgstr ""
+
+#: admin/class-smarter-wp-wc-search-admin.php:126
+msgid ""
+"Controls AI creativity. Lower values (0.1-0.3) for precise searches, higher "
+"values (0.7-1.0) for creative interpretation."
+msgstr ""
+
+#: admin/class-smarter-wp-wc-search-admin.php:92
+msgid ""
+"Enter a comma-separated list of category slugs to use in AI prompts. Example:"
+" cape-town-tours,safari,wine-tours. If left empty, the plugin will auto-"
+"detect the top 20 categories."
+msgstr ""
+
+#: admin/class-smarter-wp-wc-search-admin.php:111
+msgid ""
+"Enter a custom prompt here, or click Generate below to use a shop-specific "
+"version."
+msgstr ""
+
+#: admin/class-smarter-wp-wc-search-admin.php:65
+msgid ""
+"Enter your Groq API key. Get one free at <a href=\"https://console.groq."
+"com/keys\" target=\"_blank\">console.groq.com/keys</a>"
+msgstr ""
+
+#: admin/class-smarter-wp-wc-search-admin.php:288
+msgid "Error: "
+msgstr ""
+
+#: admin/class-smarter-wp-wc-search-admin.php:291
+msgid "Failed to generate prompt. Please try again."
+msgstr ""
+
+#: admin/class-smarter-wp-wc-search-admin.php:115
+msgid "Generate AI-Optimized Prompt"
+msgstr ""
+
+#: admin/class-smarter-wp-wc-search-admin.php:278
+msgid "Generating..."
+msgstr ""
+
+#: admin/class-smarter-wp-wc-search-admin.php:51
+msgid "Groq API Key"
+msgstr ""
+
+#. URI of the plugin
+#. Author URI of the plugin
+msgid "https://ai-assist.co.za"
+msgstr ""
+
+#: admin/class-smarter-wp-wc-search-admin.php:119
+msgid ""
+"If left blank, the plugin will fall back on its built-in shop-specific "
+"default."
+msgstr ""
+
+#: admin/class-smarter-wp-wc-search-admin.php:59
+msgid "Input Height (px)"
+msgstr ""
+
+#: admin/class-smarter-wp-wc-search-admin.php:58
+msgid "Input Width (px)"
+msgstr ""
+
+#: admin/class-smarter-wp-wc-search-admin.php:102
+msgid "Instructions:"
+msgstr ""
+
+#: admin/class-smarter-wp-wc-search-admin.php:150
+msgid "Insufficient permissions"
+msgstr ""
+
+#: admin/class-smarter-wp-wc-search-admin.php:52
+msgid "LLM Model"
+msgstr ""
+
+#: templates/search-results-template.php:71
+msgid "No products were found matching your selection."
+msgstr ""
+
+#: templates/search-results.php:49
+msgid "No results found for your query."
+msgstr ""
+
+#: admin/class-smarter-wp-wc-search-admin.php:57
+msgid "Override Site-wide Search"
+msgstr ""
+
+#: admin/class-smarter-wp-wc-search-admin.php:132
+msgid "Override site-wide search to only search WooCommerce products"
+msgstr ""
+
+#: templates/search-results-template.php:59
+msgid "Products"
+msgstr ""
+
+#: templates/search-result-post.php:31
+msgid "Read More"
+msgstr ""
+
+#. Author of the plugin
+msgid "Reinhard Stompe"
+msgstr ""
+
+#: templates/search-results-template.php:87
+msgid "Related Pages"
+msgstr ""
+
+#: admin/class-smarter-wp-wc-search-admin.php:56
+msgid "Relevant Categories (slugs)"
+msgstr ""
+
+#: public/class-smarter-wp-wc-search-public.php:161
+msgid "Search"
+msgstr ""
+
+#: admin/class-smarter-wp-wc-search-admin.php:49
+msgid "Search Input Settings"
+msgstr ""
+
+#: public/class-smarter-wp-wc-search-public.php:141
+msgid "Search products…"
+msgstr ""
+
+#: admin/class-smarter-wp-wc-search-admin.php:53
+msgid "Search Prompt"
+msgstr ""
+
+#: templates/search-results.php:19
+msgid "Search Results"
+msgstr ""
+
+#: templates/search-results-template.php:16
+msgid "Search Results for:"
+msgstr ""
+
+#: admin/class-smarter-wp-wc-search-admin.php:48
+msgid "Search Scope"
+msgstr ""
+
+#: public/class-smarter-wp-wc-search-public.php:142
+msgid "Search…"
+msgstr ""
+
+#. Name of the plugin
+#: admin/class-smarter-wp-wc-search-admin.php:25
+msgid "Smarter WP & WC Search"
+msgstr ""
+
+#: smarter-wp-wc-search.php:28
+msgid ""
+"Smarter WP & WC Search requires WooCommerce to be installed and activated"
+msgstr ""
+
+#: admin/class-smarter-wp-wc-search-admin.php:24 
+#: admin/class-smarter-wp-wc-search-admin.php:255
+msgid "Smarter WP & WC Search Settings"
+msgstr ""
+
+#: admin/class-smarter-wp-wc-search-admin.php:105
+msgid "Suggested Prompt for Your Shop (example):"
+msgstr ""
+
+#: admin/class-smarter-wp-wc-search-admin.php:54
+msgid "Temperature"
+msgstr ""
+
+#: admin/class-smarter-wp-wc-search-admin.php:103
+msgid ""
+"This prompt defines how the AI interprets customer search queries. You can "
+"paste your own custom version below, or use the \"Generate AI-Optimized "
+"Prompt\" button to auto-fill."
+msgstr ""
+
+#: admin/class-smarter-wp-wc-search-admin.php:168
+msgid "this website"
+msgstr ""
+
+#: admin/class-smarter-wp-wc-search-admin.php:133
+msgid ""
+"When enabled, your theme's main search box will be overridden to search "
+"products only. The [ai_search] shortcode always searches products regardless "
+"of this setting."
+msgstr ""
+
+#: admin/class-smarter-wp-wc-search-admin.php:259
+msgid ""
+"WooCommerce is not installed or activated. This plugin requires WooCommerce "
+"to function properly."
+msgstr ""
